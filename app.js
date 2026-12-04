@@ -5,7 +5,7 @@ const projectSections=[...document.querySelectorAll('article[data-type]')];
 const groups=[...document.querySelectorAll('.app-details,.web-details,.experiments')];
 function filterProjects(type){
   filters.querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.filter===type)));
-  for(const item of [...shelfItems,...projectSections])item.hidden=type!=='all'&&item.dataset.type!==type;
+  for(const item of [...shelfItems,...projectSections])item.hidden=type!=='all'&&!item.dataset.platforms.split(' ').includes(type);
   for(const group of groups)group.hidden=![...group.querySelectorAll('article[data-type]')].some(article=>!article.hidden);
 }
 filters.addEventListener('click',event=>{
