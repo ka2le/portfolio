@@ -7,7 +7,18 @@ function filterProjects(type){
   filters.querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.filter===type)));
   for(const item of [...shelfItems,...projectSections])item.hidden=type!=='all'&&!item.dataset.platforms.split(' ').includes(type);
   for(const group of groups)group.hidden=![...group.querySelectorAll('article[data-type]')].some(article=>!article.hidden);
+  for(const video of document.querySelectorAll('article[hidden] .promo-video video'))video.pause();
 }
+// Every promo uses the same native player in the gallery and app details.
+// Starting another video stops the previous soundtrack without resetting it.
+const promoVideos=[...document.querySelectorAll('.promo-video video')];
+for(const video of promoVideos){
+  video.addEventListener('play',()=>{for(const other of promoVideos)if(other!==video)other.pause();});
+}
+document.querySelector('.promo-grid')?.addEventListener('click',event=>{
+  const link=event.target.closest('figcaption a');
+  if(link)for(const video of promoVideos)if(video.dataset.promoContext==='gallery')video.pause();
+});
 filters.addEventListener('click',event=>{
   const button=event.target.closest('button[data-filter]');if(!button)return;
   filterProjects(button.dataset.filter);
