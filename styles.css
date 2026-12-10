@@ -90,7 +90,7 @@ h3 {font-size:clamp(1.7rem,3.3vw,3rem);line-height:1.08;letter-spacing:-.055em}
 .project-visual {position:relative;overflow:hidden;background:linear-gradient(130deg,#e1e9e5,#edf1ef);border:1px solid #d5dfda;border-radius:12px;padding:34px 22px;display:grid;align-items:center}
 .prints {display:flex;align-items:center;justify-content:center;gap:4%;z-index:1;transition:transform .3s ease}
 .print {position:relative;display:block;min-width:0;overflow:hidden;cursor:zoom-in;padding:0;border:4px solid #283131;border-radius:8px;background:#1a2222;box-shadow:0 9px 18px #17261d29}
-.print img {width:100%;height:auto}.phones .print {max-width:37%;border-radius:19px}.phones .print img {max-height:350px;width:auto;object-fit:contain}
+.print img {width:100%;height:auto}.phones .print {max-width:42%;border-radius:19px}.phones .print img {max-width:100%;max-height:430px;width:auto;object-fit:contain}
 .has-promos .phones .print {max-width:45%}.has-promos .phones .print img {max-width:100%;max-height:620px}
 .preview-caption {position:absolute;inset:auto 10px 6px;text-align:center;color:#344a40;opacity:0;transition:opacity .25s}
 .project-visual:is(:hover,:focus-within) .prints {transform:translateY(-13px)}
@@ -107,7 +107,7 @@ h3 {font-size:clamp(1.7rem,3.3vw,3rem);line-height:1.08;letter-spacing:-.055em}
 .image-dialog {padding:16px;max-width:94vw;max-height:95dvh;color:white;background:var(--night);border:1px solid #5f7368;border-radius:10px}
 .image-dialog::backdrop {background:#081212df}.close-image {display:block;margin-left:auto;border:0;border-radius:4px;padding:7px 16px}
 .image-dialog figure {margin:12px 0 0}.image-dialog img {max-width:100%;max-height:74dvh;margin:auto;object-fit:contain}.image-dialog figcaption {margin-top:10px}
-#calendars .prints {display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.65fr);gap:12px}
+#calendars .prints {display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.54fr);gap:12px}
 #calendars .print {max-width:100%;justify-self:center}
 #calendars .print:last-child {border-width:2px;border-radius:6px}
 #calendars .print:last-child img {width:100%;height:auto}
