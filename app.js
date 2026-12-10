@@ -14,38 +14,6 @@ function filterProjects(type){
 const promoVideos=[...document.querySelectorAll('.promo-video video')];
 for(const video of promoVideos){
   video.addEventListener('play',()=>{for(const other of promoVideos)if(other!==video)other.pause();});
-  const player=video.closest('.promo-player'),button=player.querySelector('.promo-fullscreen');
-  if(player.requestFullscreen||video.webkitEnterFullscreen){
-    button.hidden=false;
-    const updateFullscreen=()=>{
-      const active=document.fullscreenElement===player;
-      button.hidden=video.readyState>0&&!active;
-      button.textContent=active?'Exit fullscreen':'Fullscreen';
-      button.setAttribute('aria-label',`${button.textContent}: ${video.getAttribute('aria-label')}`);
-    };
-    document.addEventListener('fullscreenchange',updateFullscreen);
-    video.addEventListener('loadedmetadata',updateFullscreen);
-    button.addEventListener('click',async()=>{
-      const error=player.parentElement.querySelector('.promo-player-error');
-      error.hidden=true;
-      try{
-        if(document.fullscreenElement===player)await document.exitFullscreen();
-        else if(player.requestFullscreen)await player.requestFullscreen();
-        else{
-          // Older iOS players need metadata before entering their native fullscreen.
-          if(!video.readyState){
-            await new Promise((resolve,reject)=>{
-              const cleanup=()=>{video.removeEventListener('loadedmetadata',ready);video.removeEventListener('error',failed);};
-              const ready=()=>{cleanup();resolve();},failed=()=>{cleanup();reject(video.error);};
-              video.addEventListener('loadedmetadata',ready,{once:true});video.addEventListener('error',failed,{once:true});
-              video.preload='metadata';video.load();
-            });
-          }
-          video.webkitEnterFullscreen();
-        }
-      }catch{error.hidden=false;}
-    });
-  }
 }
 const promoGallery=document.querySelector('.promo-grid');
 if(promoGallery){
@@ -77,7 +45,7 @@ if(promoGallery){
   new ResizeObserver(updateGallery).observe(promoGallery);
   updateGallery();
 }
-document.querySelector('.promo-grid')?.addEventListener('click',event=>{
+document.querySelector('.promo-videos')?.addEventListener('click',event=>{
   const link=event.target.closest('figcaption a');
   if(link)for(const video of promoVideos)if(video.dataset.promoContext==='gallery')video.pause();
 });
