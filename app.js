@@ -3,12 +3,31 @@ filters.hidden=false;
 const shelfItems=[...document.querySelectorAll('.shelf-item')];
 const projectSections=[...document.querySelectorAll('article[data-type]')];
 const groups=[...document.querySelectorAll('.app-details,.web-details,.experiments')];
+const appHeading=document.getElementById('apps-heading');
+const defaultHeading=appHeading.textContent;
 function filterProjects(type){
+  document.body.dataset.platform=type;
+  appHeading.textContent={web:'Browser versions',android:'Android apps',desktop:'Windows tools'}[type]??defaultHeading;
   filters.querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.filter===type)));
   for(const item of [...shelfItems,...projectSections])item.hidden=type!=='all'&&!item.dataset.platforms.split(' ').includes(type);
   for(const group of groups)group.hidden=![...group.querySelectorAll('article[data-type]')].some(article=>!article.hidden);
   for(const video of document.querySelectorAll('article[hidden] .promo-video video'))video.pause();
+  if(type==='web')for(const video of document.querySelectorAll('.app-details .promo-video video'))video.pause();
 }
+function choosePlatform(type){
+  filterProjects(type);
+  const url=new URL(location.href);
+  if(linkedProject()?.hidden)url.hash='projects';
+  if(type==='all')url.searchParams.delete('platform');
+  else url.searchParams.set('platform',type);
+  history.replaceState(history.state,'',url);
+}
+function restorePlatform(){
+  const type=new URLSearchParams(location.search).get('platform');
+  filterProjects([...filters.querySelectorAll('button')].some(b=>b.dataset.filter===type)?type:'all');
+}
+restorePlatform();
+window.addEventListener('popstate',restorePlatform);
 // Every promo uses the same native player in the gallery and app details.
 // Starting another video stops the previous soundtrack without resetting it.
 const promoVideos=[...document.querySelectorAll('.promo-video video')];
@@ -51,18 +70,23 @@ document.querySelector('.promo-videos')?.addEventListener('click',event=>{
 });
 filters.addEventListener('click',event=>{
   const button=event.target.closest('button[data-filter]');if(!button)return;
-  filterProjects(button.dataset.filter);
+  choosePlatform(button.dataset.filter);
 });
 // A direct link still opens its project when it belongs to another platform.
-window.addEventListener('hashchange',()=>{
+function linkedProject(){
   let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}
-  const project=document.getElementById(id)?.closest('article[data-type]');
+  return document.getElementById(id)?.closest('article[data-type]');
+}
+function revealProject(){
+  const project=linkedProject();
   if(project?.hidden){
-    filterProjects(project.dataset.type);
+    choosePlatform(project.dataset.type);
     project.scrollIntoView({block:'start'});
     project.focus({preventScroll:true});
   }
-});
+}
+window.addEventListener('hashchange',revealProject);
+revealProject();
 const dialog=document.querySelector('.image-dialog');
 const fullImage=dialog.querySelector('img');
 const caption=dialog.querySelector('figcaption');
