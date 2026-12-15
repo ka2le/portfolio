@@ -2,7 +2,7 @@ const filters=document.querySelector('.filters');
 filters.hidden=false;
 const shelfItems=[...document.querySelectorAll('.shelf-item')];
 const projectSections=[...document.querySelectorAll('article[data-type]')];
-const groups=[...document.querySelectorAll('.app-details,.web-details,.experiments')];
+const groups=[...document.querySelectorAll('.featured,.app-details,.web-details')];
 const appHeading=document.getElementById('apps-heading');
 const defaultHeading=appHeading.textContent;
 function filterProjects(type){
