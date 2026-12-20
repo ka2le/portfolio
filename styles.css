@@ -229,7 +229,7 @@ h3 {font-size:clamp(1.7rem,3.3vw,3rem);line-height:1.08;letter-spacing:-.055em}
   #crd h3 span {flex-direction:row}
 }
 .web-grid,.web-compact-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 5%}
-.web-grid .project-visual {aspect-ratio:1.8}
+.web-details:not(.experiments) .web-grid .project-visual {aspect-ratio:1.8}
 .landscape .print {max-height:100%}.landscape .print img {max-height:300px;object-fit:contain}
 .web-grid .print {max-width:100%}.web-grid .print img {max-height:clamp(140px,18vw,290px)}
 .web-grid .project-copy,.web-grid:not(:empty)+.web-compact-grid {margin-top:24px}
@@ -280,6 +280,7 @@ h3 {font-size:clamp(1.7rem,3.3vw,3rem);line-height:1.08;letter-spacing:-.055em}
  .collage .tile-reveal {overflow-wrap:anywhere}
 }
 @media(hover:none){
+ .experiments .project-visual {padding-block:20px 12px}
  .tile-reveal {position:static;font-size:.74rem;padding:3px 5px}.tile:is(:hover,:focus-visible) .tile-media,.project-visual:is(:hover,:focus-within) .prints {transform:none}
  .preview-caption {position:static;opacity:1;margin-top:12px}
 }

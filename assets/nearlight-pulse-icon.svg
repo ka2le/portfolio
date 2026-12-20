@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <clipPath id="planet"><circle cx="32" cy="21" r="15"/></clipPath>
+    <radialGradient id="shade" cx=".28" cy=".2" r=".8">
+      <stop stop-color="#fff5c3" stop-opacity=".6"/>
+      <stop offset=".6" stop-color="#ef8e4a" stop-opacity="0"/>
+      <stop offset="1" stop-color="#2a1526" stop-opacity=".95"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="10" fill="#17101e"/>
+  <path d="M5 59 32 22 59 59M18 59 32 22 46 59M32 22V59" fill="none" stroke="#997474"/>
+  <g clip-path="url(#planet)">
+    <circle cx="32" cy="21" r="15" fill="#de773e"/>
+    <path d="M13 21Q30 11 51 9M12 30Q27 20 52 16M19 36Q32 26 52 24" fill="none" stroke="#ffda91" stroke-width="4"/>
+    <circle cx="32" cy="21" r="15" fill="url(#shade)"/>
+  </g>
+  <path stroke="#ff6793" stroke-width="4" d="M9 55h11"/>
+  <path stroke="#ffd076" stroke-width="4" d="M23 47h8"/>
+  <path stroke="#83e9ff" stroke-width="3" d="M33 40h5"/>
+</svg>
