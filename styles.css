@@ -159,8 +159,11 @@ h3 {font-size:clamp(1.7rem,3.3vw,3rem);line-height:1.08;letter-spacing:-.055em}
 .project-visual:is(:hover,:focus-within) .prints {transform:translateY(-13px)}
 .project-visual:is(:hover,:focus-within) .preview-caption {opacity:1}
 .clip {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#111;opacity:0;pointer-events:none}.is-playing .clip {opacity:1}
-#kallos {background:radial-gradient(ellipse at 50% 0%,#304b3d,var(--night) 75%);color:white;text-align:center;border-radius:12px;padding:clamp(42px,6vw,88px) 25px;margin-block:30px}
-#kallos .project-copy {max-width:650px;margin:auto}#kallos .project-heading {flex-direction:column;gap:12px}#kallos .app-icon {width:112px;height:112px}#kallos h3 {font-size:clamp(3rem,6vw,5.5rem)}#kallos .purpose {color:var(--lime)}#kallos :is(.description,.download-meta) {color:#cedbd3}#kallos .project-actions {justify-content:center}
+#kallos {--muted:#cedbd3;background:radial-gradient(ellipse at 50% 0%,#304b3d,var(--night) 75%);color:white;border-radius:12px}
+#kallos .project-heading {flex-direction:column;gap:12px}
+#kallos .app-icon {width:112px;height:112px}
+#kallos h3 {font-size:clamp(3rem,6vw,5.5rem)}
+#kallos .purpose {margin:0;color:var(--lime)}
 
 .project-feature {padding:clamp(22px,4cqi,54px);overflow-wrap:anywhere}
 .feature-intro {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(22px,5cqi,68px)}
@@ -213,6 +216,8 @@ h3 {font-size:clamp(1.7rem,3.3vw,3rem);line-height:1.08;letter-spacing:-.055em}
 #autumnation .print img {max-height:none}
 @container (max-width:48rem) {
   .feature-intro,#autumnation .feature-intro {grid-template-columns:minmax(0,1fr)}
+  #kallos .project-copy {text-align:center;justify-self:center}
+  #kallos .project-actions {justify-content:center}
   #autumnation h3 {font-size:clamp(1.65rem,10cqi,4rem)}
   #autumnation .app-icon {max-width:84px}
   #autumnation .project-visual {transform:rotate(1deg)}
