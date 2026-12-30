@@ -60,6 +60,7 @@ function setupPlayer(player){
     if(!video.paused)idleTimer=setTimeout(()=>player.classList.add('idle'),2500);
   }
   function syncPlayback(){
+    controls.classList.remove('overview-start');
     player.classList.toggle('ended',video.ended);
     setIcon(play,video.ended?'Replay':video.paused?'Play':'Pause');
     showControls();
@@ -67,7 +68,10 @@ function setupPlayer(player){
   function togglePlay(){
     if(!video.paused)return video.pause();
     video.play().catch(error=>{
-      if(error.name!=='AbortError')notify('Unable to play. Try Download in More options.');
+      if(error.name!=='AbortError'){
+        syncPlayback();
+        notify('Unable to play. Try Download in More options.');
+      }
     });
   }
   function syncTime(){
@@ -195,6 +199,11 @@ function setupPlayer(player){
   syncVolume();
   syncPlayback();
   syncFullscreen();
+  if(video.dataset.promoContext==='intro'&&video.paused){
+    controls.classList.add('overview-start');
+    play.removeAttribute('aria-label');
+    play.insertAdjacentHTML('beforeend','Watch overview <span>1:24</span>');
+  }
   video.controls=false;
   video.tabIndex=0;
   player.append(controls);

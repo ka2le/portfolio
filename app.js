@@ -28,8 +28,7 @@ function restorePlatform(){
 }
 restorePlatform();
 window.addEventListener('popstate',restorePlatform);
-// Every promo uses the same native player in the gallery and app details.
-// Starting another video stops the previous soundtrack without resetting it.
+// The overview, gallery and project videos share one active soundtrack.
 const promoVideos=[...document.querySelectorAll('.promo-video video')];
 for(const video of promoVideos){
   video.addEventListener('play',()=>{for(const other of promoVideos)if(other!==video)other.pause();});
@@ -72,10 +71,10 @@ filters.addEventListener('click',event=>{
   const button=event.target.closest('button[data-filter]');if(!button)return;
   choosePlatform(button.dataset.filter);
 });
-// A direct link still opens its project when it belongs to another platform.
+// Reveal a linked project or the experimental section even under another filter.
 function linkedProject(){
   let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}
-  return document.getElementById(id)?.closest('article[data-type]');
+  return document.getElementById(id)?.closest('article[data-type],#experimental');
 }
 function revealProject(){
   const project=linkedProject();
