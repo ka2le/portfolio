@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -21 130 130">
+  <title>SlopTris Wars</title>
+  <rect x="-14" y="-21" width="130" height="130" rx="22" fill="#081930"/>
+  <path fill="#f8fcff" d="M8 37 15 15 32 2H98L79 22H37L34 32H63L42 51H19Z"/>
+  <path fill="#ff397d" d="M11 56H42L34 63H4Z"/>
+  <path fill="#43f5ff" d="M52 56 74 36H83L94 48 86 73 70 86H4L23 66H64L67 56Z"/>
+  <path fill="#18c5ff" d="M4 86 64 66 86 73 70 86Z"/>
+</svg>
